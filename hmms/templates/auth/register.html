@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Student Registration - HMMS{% endblock %}
+{% block content %}
+<div class="auth-card wide">
+  <div class="auth-header"><div class="brand-mark">H</div><h1>Create Student Account</h1></div>
+  <form method="post" class="form grid-two">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Full Name<input name="full_name" required></label>
+    <label>Student ID<input name="student_id" required></label>
+    <label class="full">Email<input type="email" name="email" required></label>
+    <label>Password<input type="password" name="password" minlength="8" required></label>
+    <label>Confirm Password<input type="password" name="confirm_password" minlength="8" required></label>
+    <button class="btn primary full" type="submit">Register</button>
+  </form>
+  <p class="auth-link"><a href="{{ url_for('auth.login') }}">Back to login</a></p>
+</div>
+{% endblock %}

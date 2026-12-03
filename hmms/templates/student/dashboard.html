@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Student Dashboard{% endblock %}{% block content %}
+<div class="page-head"><h1>Student Dashboard</h1><a class="btn primary" href="{{ url_for('student.complaint_new') }}">Submit Complaint</a></div>
+<div class="grid-stats">
+<div class="stat-card"><span>Total Complaints</span><strong>{{ stats.total }}</strong></div><div class="stat-card"><span>Active</span><strong>{{ stats.active }}</strong></div><div class="stat-card"><span>Completed</span><strong>{{ stats.completed }}</strong></div><div class="stat-card"><span>Pending</span><strong>{{ stats.pending }}</strong></div>
+</div>
+<div class="card"><h2>Recent Complaints</h2>{% if complaints %}<div class="table-wrap"><table class="table"><thead><tr><th>ID</th><th>Title</th><th>Category</th><th>Priority</th><th>Status</th><th>Submitted</th></tr></thead><tbody>{% for c in complaints %}<tr><td>#{{ c.id }}</td><td><a href="{{ url_for('student.complaint_detail',complaint_id=c.id) }}"><strong>{{ c.title }}</strong></a></td><td>{{ c.category_name }}</td><td><span class="priority {{ c.priority }}">{{ c.priority }}</span></td><td><span class="status status-{{ c.status|replace(' ','-') }}">{{ c.status }}</span></td><td>{{ c.created_at }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state">No complaints submitted yet.</div>{% endif %}</div>
+{% endblock %}

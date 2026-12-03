@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Submit Complaint{% endblock %}{% block content %}
+<div class="page-head"><h1>Submit Maintenance Complaint</h1></div><div class="card"><form method="post" enctype="multipart/form-data" class="form grid-two">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Student ID<input value="{{ session.student_id if session.student_id is defined else '' }}" disabled></label>
+<label>Hostel<select name="hostel_name" required>{% for h in hostels %}<option>{{ h.name }}</option>{% endfor %}</select></label>
+<label>Block<input name="block_name" placeholder="A" required></label><label>Room Number<input name="room_number" placeholder="101" required></label>
+<label>Category<select name="category_id" required><option value="">Select category</option>{% for c in categories %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></label>
+<label>Priority<select name="priority"><option>Low</option><option selected>Medium</option><option>High</option><option>Urgent</option></select></label>
+<label class="full">Complaint Title<input name="title" maxlength="150" required></label>
+<label class="full">Description<textarea name="description" required></textarea></label>
+<label class="full">Damaged Item Photo<input type="file" name="damage_photo" accept=".jpg,.jpeg,.png,.webp" data-preview="#damagePreview"></label>
+<img id="damagePreview" class="photo full" style="display:none" alt="Damage photo preview">
+<button class="btn primary full" type="submit">Submit Complaint</button></form></div>
+{% endblock %}
